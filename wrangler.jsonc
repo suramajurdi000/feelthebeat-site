@@ -1,0 +1,9 @@
+// Publicação no Cloudflare: a pasta site/ vira o site feelthebeatglobal.com.br
+{
+  "name": "feelthebeat-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
