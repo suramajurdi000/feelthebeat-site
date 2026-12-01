@@ -2149,12 +2149,12 @@ const ARW='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" 
 const PUBLIC=/feelthebeatglobal\.com\.br$|netlify\.app$/.test(location.hostname);
 function personalize(o){
   const inv=document.getElementById('inscricao');if(!inv)return;
-  let c=ALIAS[o.c]||o.c||'';const per=CONDS[c]?SPECIAL:IND;const pes=Math.max(1,parseInt(o.p,10)||1),ci=Math.max(0,parseInt(o.ci,10)||0);
+  let c=ALIAS[o.c]||o.c||'';const per=c==='cheio'?ANCHOR:(CONDS[c]?SPECIAL:IND);const pes=Math.max(1,parseInt(o.p,10)||1),ci=Math.max(0,parseInt(o.ci,10)||0);
   const nome=String(o.n||'').trim();const sd=okd(o.d)?fdate(expOf(o.d)):'';
   let cli=document.getElementById('xcli');if(!cli){cli=document.createElement('section');cli.id='xcli';cli.className='x-cli';inv.before(cli)}
   cli.innerHTML='<div class="in"><span class="x-ptag">'+T('Proposta personalizada','Personalized proposal')+'</span>'+(nome?'<p class="x-cname">'+esc(nome)+'</p>':'')+(sd?'<p class="x-cvalid">'+T('Proposta válida até ','Proposal valid until ')+sd+'</p>':'')+'</div>';
   const lab=CONDS[c]?'<span class="x-cond">'+T('Sua condição','Your condition')+'</span>'+CONDS[c]:'<span class="x-cond">'+T('Sua condição','Your condition')+'</span>'+T('Valor por pessoa, em cabine dupla compartilhada','Price per person, in a shared double cabin');
-  let h='<div class="x-prow"><span class="x-cl">'+lab+'</span><b>'+T('De','From')+' <s>'+fmt(ANCHOR)+'</s> '+T('por','to')+' '+fmt(per)+'</b></div>';
+  let h='<div class="x-prow"><span class="x-cl">'+lab+'</span><b>'+(c==='cheio'?fmt(ANCHOR):T('De','From')+' <s>'+fmt(ANCHOR)+'</s> '+T('por','to')+' '+fmt(per))+'</b></div>';
   h+='<div class="x-prow"><span>'+T('Número de pessoas','Number of people')+'</span><b>'+pes+'</b></div>';
   if(ci)h+='<div class="x-prow"><span>'+T('Cabine individual','Single cabin')+' ('+ci+' × '+fmt(SINGLE)+')</span><b>'+fmt(ci*SINGLE)+'</b></div>';
   h+='<div class="x-prow x-total"><span>'+T('Investimento total','Total investment')+'</span><b>'+fmt(per*pes+ci*SINGLE)+'</b></div>';
@@ -2179,7 +2179,7 @@ if(o&&okd(o.d)){
 // painel da equipe
 (async()=>{let art=null;try{art=window.claude&&window.claude.use?await window.claude.use('artifact'):null}catch(_){}if(!art)return;
   const p=document.createElement('div');p.className='x-gen-panel';p.hidden=true;const today=new Date().toISOString().slice(0,10);
-  p.innerHTML='<h3>Gerar proposta para um cliente</h3><div class="g"><label>Nome do cliente<input id="xgn" placeholder="Ex.: Ana Souza"></label><label>Número de pessoas<input id="xgp" type="number" min="1" value="1"></label><label>Condição<select id="xgc"><option value="">Individual (€ 9.200)</option><option value="grupo">Condição especial para grupo (€ 8.990)</option><option value="sjclub">Membro SJ Club (€ 8.990)</option><option value="indicacao">Indicação de parceiro (€ 8.990)</option></select></label><label>Cabines individuais<input id="xgci" type="number" min="0" value="0"></label><label>Data de envio<input id="xgd" type="date" value="'+today+'"></label></div><p style="margin:14px 0 6px;font-weight:700">Link para enviar ao cliente (expira em 7 dias)</p><div class="o"><code id="xgl"></code><button type="button" id="xgcopy">Copiar link</button></div><p style="margin:10px 0 0;font-size:13px;color:#555">A página abaixo mostra a prévia do que o cliente vai ver.</p>';
+  p.innerHTML='<h3>Gerar proposta para um cliente</h3><div class="g"><label>Nome do cliente<input id="xgn" placeholder="Ex.: Ana Souza"></label><label>Número de pessoas<input id="xgp" type="number" min="1" value="1"></label><label>Condição<select id="xgc"><option value="">Individual (€ 9.200)</option><option value="grupo">Condição especial para grupo (€ 8.990)</option><option value="sjclub">Membro SJ Club (€ 8.990)</option><option value="indicacao">Indicação de parceiro (€ 8.990)</option><option value="cheio">Valor cheio (€ 10.600)</option></select></label><label>Cabines individuais<input id="xgci" type="number" min="0" value="0"></label><label>Data de envio<input id="xgd" type="date" value="'+today+'"></label></div><p style="margin:14px 0 6px;font-weight:700">Link para enviar ao cliente (expira em 7 dias)</p><div class="o"><code id="xgl"></code><button type="button" id="xgcopy">Copiar link</button></div><p style="margin:10px 0 0;font-size:13px;color:#555">A página abaixo mostra a prévia do que o cliente vai ver.</p>';
   document.body.appendChild(p);
   const tg=document.createElement('button');tg.type='button';tg.className='x-gen-btn';tg.textContent='Gerar link para cliente';document.body.appendChild(tg);
   const val=id=>document.getElementById(id).value;
