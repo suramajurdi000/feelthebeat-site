@@ -522,7 +522,7 @@ footer .in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <span class="eyebrow">Próximo passo</span>
   <h2>Sua expedição <i>começa</i> <span class="gt">hoje</span></h2>
   <p class="lead">Preencha a sua ficha de inscrição e a nossa equipe entra em contato para combinar a forma de pagamento.</p>
-  <div class="row"><a class="btn" id="ctaWa" href="https://claude.ai/artifact/DwfXw4p4zbSymFZmBRxFDw" target="_blank" rel="noopener">Quero confirmar minha vaga <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="row"><a class="btn" id="ctaWa" href="https://inscricao.feelthebeatglobal.com.br/" target="_blank" rel="noopener">Quero confirmar minha vaga <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   <p class="scar">O grupo é super exclusivo e as vagas são limitadas.</p>
 </div></section>
 
@@ -613,7 +613,7 @@ function render(nome,pes,c,ci,d){
     box.innerHTML=`<div class="gen"><div class="opt"><small>Valor por pessoa</small><p class="de">De <s>${fmt(ANCHOR)}</s> por</p><b>${fmt(IND)}</b><p>Em cabine dupla compartilhada.</p></div><div class="opt hl"><small>Condição especial</small><p class="de">De <s>${fmt(ANCHOR)}</s> por</p><b>${fmt(SPECIAL)}</b><p>Para grupos, membros do SJ Club e indicações de parceiros do Feel the Beat.</p></div></div><div class="prow" style="border-top:1px solid var(--line)"><span>Cabine individual</span><b>+ ${fmt(SINGLE)}</b></div>`;
   }
   const msg='Quero confirmar minha vaga na Expedição Grécia.'+(nome?' (Proposta de '+nome+')':'');
-  document.getElementById('ctaWa').href='https://claude.ai/artifact/DwfXw4p4zbSymFZmBRxFDw';
+  document.getElementById('ctaWa').href='https://inscricao.feelthebeatglobal.com.br/';
 }
 
 const Q=new URLSearchParams(location.search);
@@ -627,7 +627,7 @@ if(state!=='ok'){
   const t=state==='expired'?{e:'Proposta encerrada',h:'Esta proposta <span class="gt">expirou</span>',p:'O prazo desta proposta'+(nome?' para <b>'+esc(nome)+'</b>':'')+' terminou. Fale com a nossa equipe para receber uma proposta atualizada para o Feel the Beat Greece Expedition.',m:'Minha proposta da Expedição Grécia expirou e quero receber uma nova.'+(nome?' (Proposta de '+nome+')':'')}
     :{e:'Proposta personalizada',h:'Esta proposta <i>é</i> <span class="gt">pessoal</span>',p:'Este link não está completo. Fale com a nossa equipe para receber a sua proposta do Feel the Beat Greece Expedition.',m:'Quero receber a minha proposta da Expedição Grécia.'};
   const sec=document.createElement('section');sec.className='cta';sec.style.background='#fff';
-  sec.innerHTML='<div class="in"><span class="eyebrow">'+t.e+'</span><h2>'+t.h+'</h2><p class="lead" style="margin:0 auto">'+t.p+'</p><div class="row"><a class="btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t.m)+'" target="_blank" rel="noopener">Quero falar com a equipe '+arrow+'</a></div><p class="scar"><a href="/" style="color:inherit">Conheça o Feel the Beat Greece Expedition</a></p></div>';
+  sec.innerHTML='<div class="in"><span class="eyebrow">'+t.e+'</span><h2>'+t.h+'</h2><p class="lead" style="margin:0 auto">'+t.p+'</p><div class="row"><a class="btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t.m)+'" target="_blank" rel="noopener">Quero falar com a equipe '+arrow+'</a></div><p class="scar"><a href="/grecia/" style="color:inherit">Conheça o Feel the Beat Greece Expedition</a></p></div>';
   head.after(sec);
   const f=document.createElement('footer');f.innerHTML='<div class="in"><span>Feel the Beat Greece Expedition · by Surama Jurdi</span><span>1 a 11 de julho de 2027 · Atenas e Mar Jônico</span></div>';sec.after(f);
   document.title='Proposta Greece Expedition';

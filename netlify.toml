@@ -1,0 +1,6 @@
+# Netlify publica só a pasta fichas/ (fichas de inscrição e de participante)
+[build]
+  base = "fichas"
+  publish = "."
+  # só publica de novo quando algo dentro de fichas/ mudar (economiza créditos)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."

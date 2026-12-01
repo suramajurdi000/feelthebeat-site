@@ -1,0 +1,11 @@
+# Endereço principal: por enquanto leva para a Grécia
+/                /grecia/                                       302
+# Links antigos do greece.feelthebeatglobal.com.br
+/proposta        /grecia/proposta/                              301
+/proposta/*      /grecia/proposta/:splat                        301
+/formulario      https://inscricao.feelthebeatglobal.com.br/    301
+/formulario/*    https://inscricao.feelthebeatglobal.com.br/    301
+/participante    https://inscricao.feelthebeatglobal.com.br/participante/  301
+/participante/*  https://inscricao.feelthebeatglobal.com.br/participante/  301
+/clientes        /grecia/clientes/                              301
+/clientes/*      /grecia/clientes/:splat                        301
