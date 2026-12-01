@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dados do participante · Feel the Beat Greece Expedition</title>
+<meta name="description" content="Ficha de dados do participante do Feel the Beat Greece Expedition.">
+<meta property="og:title" content="Ficha de inscrição · Feel the Beat Greece Expedition"><meta name="robots" content="noindex,nofollow"><meta property="og:image" content="banner.jpg"><meta name="theme-color" content="#05283a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0096B5;--mar:#05283a;--grad:linear-gradient(90deg,#CF3700,#DA0D41 35%,#351F5A 68%,#0096B5);--line:#00000017}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--mar);color:#000;-webkit-font-smoothing:antialiased}
+.top{background:var(--mar)}
+.top img{display:block;width:100%;max-width:1600px;margin:0 auto;aspect-ratio:4/1;object-fit:cover}
+.gbar{height:6px;background:var(--grad)}
+.in{max-width:820px;margin:0 auto;padding:0 20px}
+.intro{padding:200px 0 40px;text-align:center;color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:#7fd6e8}
+.eyebrow::before{content:"";width:26px;height:4px;border-radius:4px;background:var(--grad)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1;font-weight:900;letter-spacing:-.02em;margin:14px 0 16px}
+h1 i{font-style:normal;font-weight:200}
+.gt{-webkit-text-fill-color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.intro p{font-size:18px;line-height:1.6;color:#ffffffe0}
+.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px #0006;margin-bottom:70px}
+.card::before{content:"";display:block;height:7px;background:var(--grad)}
+form{padding:34px 36px 36px}
+@media(max-width:640px){form{padding:26px 20px 28px}.intro{padding:120px 0 30px}.intro p{font-size:16px}}
+fieldset{border:0;padding:0 0 26px;margin:0 0 26px;border-bottom:1px solid var(--line)}
+fieldset:last-of-type{border-bottom:0;margin-bottom:6px;padding-bottom:10px}
+legend{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--azul);margin-bottom:18px}
+legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mar);color:#fff;font-size:12px;letter-spacing:0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+.g .full{grid-column:1/-1}
+@media(max-width:640px){.g{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600;color:#111}
+label small{font-weight:400;color:#777;font-size:12.5px}
+.req{color:#DA0D41}
+input,select,textarea{font:inherit;font-size:16px;font-weight:400;padding:13px 14px;border:1.5px solid #00000024;border-radius:14px;background:#fafbfc;color:#000;outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--azul);box-shadow:0 0 0 4px #0096b51f;background:#fff}
+input.bad,select.bad{border-color:#DA0D41;box-shadow:0 0 0 4px #da0d411a}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes label{flex-direction:row}
+.sizes input{position:absolute;opacity:0;width:1px;height:1px}
+.sizes span{display:grid;place-items:center;min-width:58px;padding:11px 14px;border:1.5px solid #00000024;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;background:#fafbfc}
+.sizes input:checked+span{background:var(--mar);border-color:var(--mar);color:#fff}
+.sizes input:focus-visible+span{box-shadow:0 0 0 4px #0096b52e}
+.sizes.bad span{border-color:#DA0D41}
+.obs{background:#f4f7f9;border-left:4px solid var(--azul);border-radius:12px;padding:16px 18px;margin:0 0 20px}.obs b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#05607a;margin-bottom:6px}.obs p{font-size:14px;color:#333;line-height:1.55}.obs a{color:#05607a;font-weight:600}
+.cond[hidden]{display:none!important}.hint{font-size:14px;color:#05607a;background:#0096b512;border-radius:12px;padding:12px 14px}
+.ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;color:#333;line-height:1.5;flex-direction:row}
+.ok input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--azul)}
+.send{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;font-size:17px;padding:17px 34px;border-radius:999px;background:var(--grad);color:#fff;border:0;cursor:pointer;box-shadow:0 14px 34px #0096b540;text-decoration:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn svg{width:20px;height:20px}
+.err{display:none;color:#DA0D41;font-size:14px;font-weight:600;text-align:center}
+.err.on{display:block}
+.note{font-size:12.5px;color:#777;text-align:center;max-width:520px}
+.hp{position:absolute;left:-9999px}
+/* confirmação */
+.done{display:none;padding:56px 36px 60px;text-align:center}
+.done.on{display:block}
+.done i{display:flex;width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:var(--grad);align-items:center;justify-content:center;box-shadow:0 14px 34px #0096b540}
+.done i svg{width:36px;height:36px}
+.done h2{font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.done h2 span{font-weight:200}
+.done p{font-size:17px;line-height:1.6;color:#333;max-width:520px;margin:14px auto 26px}
+.done small{display:block;margin-top:16px;font-size:13px;color:#777}
+footer{background:#000;color:#fff;font-size:13px}
+footer .in{max-width:1120px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 20px;opacity:.85}
+
+.file{display:flex;flex-direction:column;gap:8px}
+.file input[type=file]{padding:12px;background:#fafbfc;border:1.5px dashed #0096B5;border-radius:14px;font-size:14px}
+.file input.bad{border-color:#DA0D41}
+.okimg{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;color:#333;line-height:1.5;flex-direction:row;background:#f4f7f9;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.okimg input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--azul)}
+.okimg.bad{outline:2px solid #DA0D41}
+</style></head><body>
+<header class="top"><img src="banner.jpg" alt="Feel the Beat Greece Expedition, de 1 a 11 de julho de 2027, Atenas e Mar Jônico, grupo super exclusivo"></header>
+<div class="gbar"></div>
+<main class="in">
+  <section class="intro" id="intro">
+    <span class="eyebrow">Dados do participante</span>
+    <h1>Prepare <i>a sua</i> <span class="gt">jornada</span></h1>
+    <p>Preencha os dados do participante. Com essas informações, a nossa equipe prepara o seu kit, o seu crachá e cada detalhe da sua jornada na Grécia.</p>
+  </section>
+  <div class="card">
+  <form id="ficha" name="dados-participante-grecia" method="POST" data-netlify="true" netlify-honeypot="empresa_site" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="form-name" value="dados-participante-grecia">
+    <p class="hp"><label>Não preencha<input name="empresa_site" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset><legend><b>1</b>Participante</legend><div class="g">
+      <label class="full"><span class="lt">Nome do participante <span class="req">*</span></span><input name="nome_participante" autocomplete="name" data-nome required><small>Nome completo, como está no passaporte.</small></label>
+      <label><span class="lt">Data de nascimento <span class="req">*</span></span><input name="nascimento" type="date" required></label>
+      <label><span class="lt">Instagram</span><input name="instagram" placeholder="@seuperfil"></label>
+      <label><span class="lt">Facebook</span><input name="facebook" placeholder="Nome do perfil"></label>
+    </div></fieldset>
+    <fieldset><legend><b>2</b>Documentos</legend><div class="g">
+      <label><span class="lt">RG <span class="req">*</span></span><input name="rg" required></label>
+      <label><span class="lt">Número do passaporte <span class="req">*</span></span><input name="passaporte" required></label>
+      <label><span class="lt">Órgão expedidor do passaporte</span><input name="passaporte_orgao"></label>
+      <label><span class="lt">Validade do passaporte <span class="req">*</span></span><input name="passaporte_validade" type="date" required><small>Precisa estar válido por pelo menos seis meses a partir da viagem.</small></label>
+      <label class="full"><span class="lt">Alguma observação sobre o passaporte?</span><textarea name="passaporte_obs"></textarea></label>
+      <div class="full file"><span class="lt" style="font-size:14px;font-weight:600">Foto do passaporte <span class="req">*</span></span><input type="file" name="passaporte_foto" accept="image/jpeg,image/png,image/heic,image/heif,application/pdf" required><small id="fmsg" style="font-size:12.5px;color:#777">Envie uma foto nítida da página de identificação, em JPG, PNG ou PDF, com até 8 MB. Ela é necessária para o embarque no catamarã.</small></div>
+    </div></fieldset>
+    <fieldset><legend><b>3</b>Trabalho</legend><div class="g">
+      <label><span class="lt">Empresa em que trabalha</span><input name="empresa" autocomplete="organization"></label>
+      <label><span class="lt">Cargo que ocupa</span><input name="cargo"></label>
+    </div></fieldset>
+    <fieldset><legend><b>4</b>Kit e crachá</legend><div class="g">
+<div class="full"><p class="lt" style="margin-bottom:10px;font-size:14px;font-weight:600">Tamanho da camiseta <span class="req">*</span></p>
+        <div class="sizes" data-group="camiseta">
+          <label><input type="radio" name="camiseta" value="PP" required><span>PP</span></label>
+          <label><input type="radio" name="camiseta" value="P"><span>P</span></label>
+          <label><input type="radio" name="camiseta" value="M"><span>M</span></label>
+          <label><input type="radio" name="camiseta" value="G"><span>G</span></label>
+          <label><input type="radio" name="camiseta" value="GG"><span>GG</span></label>
+          <label><input type="radio" name="camiseta" value="GGG"><span>GGG</span></label>
+        </div></div>
+            <label><span class="lt">Nome no crachá <span class="req">*</span></span><input name="cracha_nome" required><small>Como você quer ser chamado na expedição.</small></label>
+      <label><span class="lt">Empresa no crachá <span class="req">*</span></span><input name="cracha_empresa" required></label>
+      <label class="full"><span class="lt">Outras informações que julgue necessárias</span><textarea name="alimentacao" placeholder="Restrições alimentares, alergias etc. Se não tiver, pode deixar em branco."></textarea></label>
+    </div></fieldset>
+    <fieldset><legend><b>5</b>Seu Top Hits</legend><div class="g">
+      <p class="full" style="font-size:14px;color:#555;margin-top:-6px">Quais são as suas três top músicas favoritas?</p>
+      <label class="full"><span class="lt">Música 1 <span class="req">*</span></span><input name="musica_1" placeholder="Nome da música e artista" required></label>
+      <label class="full"><span class="lt">Música 2 <span class="req">*</span></span><input name="musica_2" placeholder="Nome da música e artista" required></label>
+      <label class="full"><span class="lt">Música 3 <span class="req">*</span></span><input name="musica_3" placeholder="Nome da música e artista" required></label>
+    </div></fieldset>
+    <fieldset><legend><b>6</b>Contato de emergência</legend><div class="g">
+      <label><span class="lt">Nome do contato <span class="req">*</span></span><input name="emergencia_nome" required></label>
+      <label><span class="lt">Telefone do contato <span class="req">*</span></span><input name="emergencia_telefone" type="tel" required></label>
+    </div></fieldset>
+    <label class="okimg"><input type="checkbox" name="autorizo_imagem" value="sim" required><span><b>Autorização de uso de imagem.</b> Autorizo o uso da minha imagem e voz, registradas em fotos e vídeos durante o Feel the Beat Greece Expedition, em materiais de comunicação e divulgação do Feel the Beat e de Surama Jurdi, sem qualquer remuneração. <span class="req">*</span></span></label>
+    <label class="ok"><input type="checkbox" name="autorizo" value="sim" required><span>Confirmo que os dados acima estão corretos e autorizo a equipe do Feel the Beat a usá-los para organizar a minha participação na expedição.</span></label>
+
+    <div class="send">
+      <button class="btn" type="submit" id="go">Enviar minha ficha <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="err" id="err">Confira os campos marcados em vermelho.</p>
+      <p class="note">Seus dados ficam guardados com segurança e são usados apenas pela equipe da expedição.</p>
+    </div>
+  </form>
+  <div class="done" id="done" role="status" aria-live="polite">
+    <i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+    <h2>Tudo pronto, <span id="pn">tudo certo</span>!</h2>
+    <p>Recebemos os seus dados. A nossa equipe já começa a preparar o seu kit, o seu crachá e cada detalhe da sua jornada na Grécia.</p>
+    <a class="btn" id="wa" href="https://wa.me/5511942509557" target="_blank" rel="noopener">Falar com a equipe no WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <small>Feel the Beat Greece Expedition · 1 a 11 de julho de 2027</small>
+  </div>
+  </div>
+</main>
+<footer><div class="in"><span>Feel the Beat Greece Expedition · by Surama Jurdi</span><span>1 a 11 de julho de 2027 · Atenas e Mar Jônico</span></div></footer>
+<script>
+(function(){
+const f=document.getElementById('ficha'),go=document.getElementById('go'),err=document.getElementById('err');
+const LIVE=/feelthebeatglobal\.com\.br$|netlify\.app$/.test(location.hostname);
+const MULTI=true;
+const conds=[...f.querySelectorAll('.cond')];
+const sync=()=>conds.forEach(c=>{const [k,v]=c.dataset.when.split('=');const el=f.elements[k];let on;
+  if(v===undefined){on=el&&el.checked}else{const ch=f.querySelector('input[name="'+k+'"]:checked');on=!!ch&&ch.value===v}
+  c.hidden=!on;c.querySelectorAll('input,textarea,select').forEach(x=>x.disabled=!on)});
+f.addEventListener('change',sync);sync();
+f.addEventListener('input',e=>{const t=e.target;t.classList&&t.classList.remove('bad');const g=t.closest&&t.closest('.sizes,.okimg');if(g)g.classList.remove('bad')});
+f.addEventListener('change',e=>{const t=e.target;if(t.type==='file'){t.classList.remove('bad');const fl=t.files[0];const m=document.getElementById('fmsg');if(fl&&fl.size>8*1024*1024){t.value='';t.classList.add('bad');if(m)m.textContent='O arquivo passa de 8 MB. Envie uma foto menor ou um PDF.'}else if(m)m.textContent=fl?'Arquivo selecionado: '+fl.name:''}});
+f.addEventListener('submit',async e=>{
+  e.preventDefault();let first=null;
+  f.querySelectorAll('[required]').forEach(x=>{if(x.disabled)return;let ok=x.type==='radio'?!!f.querySelector('input[name="'+x.name+'"]:checked'):x.type==='checkbox'?x.checked:x.type==='file'?x.files.length>0:x.value.trim()!==''&&x.checkValidity();
+    const box=x.type==='radio'?x.closest('.sizes'):x.closest('.okimg')||x;box.classList.toggle('bad',!ok);if(!ok&&!first)first=box});
+  if(first){err.classList.add('on');first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  err.classList.remove('on');go.disabled=true;go.firstChild.textContent='Enviando... ';
+  try{
+    if(LIVE){const fd=new FormData(f);const r=MULTI?await fetch('/',{method:'POST',body:fd}):await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});if(!r.ok)throw 0}
+    const nm=(f.querySelector('[data-nome]').value||'').trim();const nome=nm.split(/\s+/)[0];
+    document.getElementById('pn').textContent=nome||'tudo certo';
+    document.getElementById('wa').href='https://wa.me/5511942509557?text='+encodeURIComponent('Acabei de enviar os meus dados de participante da Expedição Grécia.'+(nm?' ('+nm+')':''));
+    f.style.display='none';document.getElementById('done').classList.add('on');
+    document.getElementById('intro').scrollIntoView({behavior:'smooth'});
+  }catch(_){go.disabled=false;go.firstChild.textContent='Enviar minha ficha ';err.textContent='Não foi possível enviar agora. Tente de novo em instantes ou fale com a equipe pelo WhatsApp.';err.classList.add('on')}
+});
+})();
+
+</script>
+</body></html>
