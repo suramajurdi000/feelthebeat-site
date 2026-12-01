@@ -1,0 +1,9 @@
+# Transição: links antigos do greece.feelthebeatglobal.com.br continuam funcionando
+/proposta        https://feelthebeat-site.suramajurdi000.workers.dev/grecia/proposta/          302
+/proposta/*      https://feelthebeat-site.suramajurdi000.workers.dev/grecia/proposta/:splat    302
+/clientes        https://feelthebeat-site.suramajurdi000.workers.dev/grecia/clientes/          302
+/clientes/*      https://feelthebeat-site.suramajurdi000.workers.dev/grecia/clientes/:splat    302
+/grecia          https://feelthebeat-site.suramajurdi000.workers.dev/grecia/                   302
+/grecia/*        https://feelthebeat-site.suramajurdi000.workers.dev/grecia/:splat             302
+/formulario      /                                                                              301
+/formulario/*    /                                                                              301
