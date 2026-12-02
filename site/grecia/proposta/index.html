@@ -578,7 +578,7 @@ const VALID_DAYS=7;
 const WA='5511942509557',ANCHOR=10600,IND=9200,SPECIAL=8990,SINGLE=5000;
 const fmt=n=>'€ '+Math.round(n).toLocaleString('pt-BR');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CONDS={grupo:'Condição especial para grupo',sjclub:'Condição especial para membros do SJ Club',indicacao:'Por indicação de parceiro do Feel the Beat'};
+const CONDS={grupo:'Condição especial para grupo',sjclub:'Condição Especial para VIP SJ Club',indicacao:'Por indicação de parceiro do Feel the Beat'};
 const ALIAS={casa:'sjclub'};
 const arrow='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const expOf=d=>{const e=new Date(d+'T23:59:59');e.setDate(e.getDate()+VALID_DAYS);return e};
