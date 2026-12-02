@@ -2138,6 +2138,9 @@ const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
 const mkTok=o=>{const b=b64e(o);return b+'.'+h53(SALT+b)};
 const rdTok=t=>{if(!t||t.indexOf('.')<0)return null;const [b,s]=t.split('.');if(h53(SALT+b)!==s)return null;try{return b64d(b)}catch(_){return null}};
+const CC={'':'i',grupo:'g',sjclub:'s',indicacao:'r',cheio:'c'},CR={i:'',g:'grupo',s:'sjclub',r:'indicacao',c:'cheio'};
+const mkK=o=>{const d=o.d&&/^\d{4}-\d{2}-\d{2}$/.test(o.d)?Math.round(Date.parse(o.d+'T00:00:00Z')/864e5).toString(36):'';const s=[String(o.n||'').replace(/~/g,'-'),o.p||1,CC[o.c||'']||o.c,o.ci||0,d].join('~');const b=btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return b+'.'+h53(SALT+b).slice(0,6)};
+const rdK=t=>{if(!t||t.indexOf('.')<0)return null;const [b,s]=t.split('.');if(h53(SALT+b).slice(0,6)!==s)return null;try{const a=decodeURIComponent(escape(atob(b.replace(/-/g,'+').replace(/_/g,'/')))).split('~');const d=a[4]?new Date(parseInt(a[4],36)*864e5).toISOString().slice(0,10):'';return{n:a[0],p:+a[1]||1,c:(a[2] in CR)?CR[a[2]]:a[2],ci:+a[3]||0,d}}catch(_){return null}};
 const expOf=d=>{const e=new Date(d+'T23:59:59');e.setDate(e.getDate()+VALID_DAYS);return e};
 const okd=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 const loc=LANG==='en'?'en-US':'pt-BR';
@@ -2172,7 +2175,7 @@ function blocked(expired,nome){
   s.innerHTML='<div class="in"><span class="eyebrow">'+m.e+'</span><h2>'+m.h+'</h2><p class="x-lead">'+m.p+'</p><div style="margin-top:24px"><a class="btn grad big" href="https://wa.me/'+WA+'?text='+encodeURIComponent(m.w)+'" target="_blank" rel="noopener">'+T('Quero falar com a equipe','Talk to the team')+' '+ARW+'</a></div><p class="x-scar"><a href="https://feelthebeatglobal.com.br/grecia/" style="color:inherit">'+T('Conheça o Feel the Beat Greece Expedition','Discover the Feel the Beat Greece Expedition')+'</a></p></div>';
   (head||app.firstChild)?(head?head.after(s):app.prepend(s)):app.appendChild(s);
 }
-const Q=new URLSearchParams(location.search);const tok=Q.get('t');const o=rdTok(tok);
+const Q=new URLSearchParams(location.search);const tok=Q.get('t');const o=rdTok(tok)||rdK(Q.get('k'));
 if(o&&okd(o.d)){
   if(Date.now()>expOf(o.d).getTime())blocked(true,o.n);else personalize(o);
 }else if(PUBLIC){blocked(false,'')}
@@ -2183,7 +2186,7 @@ if(o&&okd(o.d)){
   document.body.appendChild(p);
   const tg=document.createElement('button');tg.type='button';tg.className='x-gen-btn';tg.textContent='Gerar link para cliente';document.body.appendChild(tg);
   const val=id=>document.getElementById(id).value;
-  const upd=()=>{const ob={n:val('xgn').trim(),p:+(val('xgp')||1),c:val('xgc'),ci:+(val('xgci')||0),d:val('xgd')};document.getElementById('xgl').textContent=CLIENT_BASE+'?t='+mkTok(ob);personalize(ob)};
+  const upd=()=>{const ob={n:val('xgn').trim(),p:+(val('xgp')||1),c:val('xgc'),ci:+(val('xgci')||0),d:val('xgd')};document.getElementById('xgl').textContent='https://feelthebeatglobal.com.br/g/?k='+mkK(ob);personalize(ob)};
   tg.addEventListener('click',()=>{p.hidden=!p.hidden;if(!p.hidden)upd()});
   p.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',upd));
   document.getElementById('xgcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('xgl').textContent);const b=document.getElementById('xgcopy');b.textContent='Copiado!';setTimeout(()=>b.textContent='Copiar link',1600)}catch(_){}});

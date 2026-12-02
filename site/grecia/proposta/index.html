@@ -574,6 +574,9 @@ const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
 const mkTok=o=>{const b=b64e(o);return b+'.'+h53(SALT+b)};
 const rdTok=t=>{if(!t||t.indexOf('.')<0)return null;const [b,s]=t.split('.');if(h53(SALT+b)!==s)return null;try{return b64d(b)}catch(_){return null}};
+const CC={'':'i',grupo:'g',sjclub:'s',indicacao:'r',cheio:'c'},CR={i:'',g:'grupo',s:'sjclub',r:'indicacao',c:'cheio'};
+const mkK=o=>{const d=o.d&&/^\d{4}-\d{2}-\d{2}$/.test(o.d)?Math.round(Date.parse(o.d+'T00:00:00Z')/864e5).toString(36):'';const s=[String(o.n||'').replace(/~/g,'-'),o.p||1,CC[o.c||'']||o.c,o.ci||0,d].join('~');const b=btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return b+'.'+h53(SALT+b).slice(0,6)};
+const rdK=t=>{if(!t||t.indexOf('.')<0)return null;const [b,s]=t.split('.');if(h53(SALT+b).slice(0,6)!==s)return null;try{const a=decodeURIComponent(escape(atob(b.replace(/-/g,'+').replace(/_/g,'/')))).split('~');const d=a[4]?new Date(parseInt(a[4],36)*864e5).toISOString().slice(0,10):'';return{n:a[0],p:+a[1]||1,c:(a[2] in CR)?CR[a[2]]:a[2],ci:+a[3]||0,d}}catch(_){return null}};
 const VALID_DAYS=7;
 const WA='5511942509557',ANCHOR=10600,IND=9200,SPECIAL=8990,SINGLE=5000;
 const fmt=n=>'€ '+Math.round(n).toLocaleString('pt-BR');
@@ -617,7 +620,7 @@ function render(nome,pes,c,ci,d){
 }
 
 const Q=new URLSearchParams(location.search);
-const o=rdTok(Q.get('t'));
+const o=rdTok(Q.get('t'))||rdK(Q.get('k'));
 let state='invalid';
 if(o&&/^\d{4}-\d{2}-\d{2}$/.test(o.d||'')){state=(Date.now()>expOf(o.d).getTime())?'expired':'ok'}
 const nome=o&&o.n?String(o.n).trim():'';
