@@ -74,7 +74,7 @@ footer .in{max-width:1120px;display:flex;justify-content:space-between;gap:12px;
 .okimg{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;color:#333;line-height:1.5;flex-direction:row;background:#f4f7f9;border-radius:14px;padding:16px 18px;margin-bottom:14px}
 .okimg input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--azul)}
 .okimg.bad{outline:2px solid #DA0D41}
-</style></head><body>
+body.sent .top,body.sent .gbar{display:none}body.sent main{min-height:100vh;display:flex;flex-direction:column;justify-content:center}</style></head><body>
 <header class="top"><img src="banner.jpg" alt="Feel the Beat Greece Expedition, de 1 a 11 de julho de 2027, Atenas e Mar Jônico, grupo super exclusivo"></header>
 <div class="gbar"></div>
 <main class="in">
@@ -171,7 +171,7 @@ f.addEventListener('submit',async e=>{
     const nm=(f.querySelector('[data-nome]').value||'').trim();const nome=nm.split(/\s+/)[0];
     document.getElementById('pn').textContent=nome||'tudo certo';
     document.getElementById('wa').href='https://wa.me/5511942509557?text='+encodeURIComponent('Acabei de enviar os meus dados de participante da Expedição Grécia.'+(nm?' ('+nm+')':''));
-    f.style.display='none';const it=document.getElementById('intro');if(it)it.style.display='none';document.getElementById('done').classList.add('on');window.scrollTo({top:0,behavior:'smooth'});
+    f.style.display='none';const it=document.getElementById('intro');if(it)it.style.display='none';document.body.classList.add('sent');document.getElementById('done').classList.add('on');window.scrollTo({top:0,behavior:'smooth'});
     document.getElementById('intro').scrollIntoView({behavior:'smooth'});
   }catch(_){go.disabled=false;go.firstChild.textContent='Enviar minha ficha ';err.textContent='Não foi possível enviar agora. Tente de novo em instantes ou fale com a equipe pelo WhatsApp.';err.classList.add('on')}
 });
