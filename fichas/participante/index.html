@@ -171,7 +171,7 @@ f.addEventListener('submit',async e=>{
     const nm=(f.querySelector('[data-nome]').value||'').trim();const nome=nm.split(/\s+/)[0];
     document.getElementById('pn').textContent=nome||'tudo certo';
     document.getElementById('wa').href='https://wa.me/5511942509557?text='+encodeURIComponent('Acabei de enviar os meus dados de participante da Expedição Grécia.'+(nm?' ('+nm+')':''));
-    f.style.display='none';document.getElementById('done').classList.add('on');
+    f.style.display='none';const it=document.getElementById('intro');if(it)it.style.display='none';document.getElementById('done').classList.add('on');window.scrollTo({top:0,behavior:'smooth'});
     document.getElementById('intro').scrollIntoView({behavior:'smooth'});
   }catch(_){go.disabled=false;go.firstChild.textContent='Enviar minha ficha ';err.textContent='Não foi possível enviar agora. Tente de novo em instantes ou fale com a equipe pelo WhatsApp.';err.classList.add('on')}
 });

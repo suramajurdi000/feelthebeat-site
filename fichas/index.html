@@ -140,7 +140,7 @@ footer .in{max-width:1120px;display:flex;justify-content:space-between;gap:12px;
   <div class="done" id="done" role="status" aria-live="polite">
     <i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
     <h2>Inscrição recebida, <span id="pn">tudo certo</span>!</h2>
-    <p>Seus dados chegaram à nossa equipe. Em breve entramos em contato para enviar o seu contrato e combinar a forma de pagamento.</p>
+    <p>Sua jornada na Grécia já começou. Em breve a nossa equipe entra em contato para enviar o seu contrato.</p>
     <a class="btn" id="wa" href="https://wa.me/5511942509557" target="_blank" rel="noopener">Falar com a equipe no WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <small>Feel the Beat Greece Expedition · 1 a 11 de julho de 2027</small>
   </div>
@@ -170,7 +170,7 @@ f.addEventListener('submit',async e=>{
     const nm=(f.querySelector('[data-nome]').value||'').trim();const nome=nm.split(/\s+/)[0];
     document.getElementById('pn').textContent=nome||'tudo certo';
     document.getElementById('wa').href='https://wa.me/5511942509557?text='+encodeURIComponent('Acabei de enviar a minha ficha de inscrição da Expedição Grécia.'+(nm?' ('+nm+')':''));
-    f.style.display='none';document.getElementById('done').classList.add('on');
+    f.style.display='none';const it=document.getElementById('intro');if(it)it.style.display='none';document.getElementById('done').classList.add('on');window.scrollTo({top:0,behavior:'smooth'});
     document.getElementById('intro').scrollIntoView({behavior:'smooth'});
   }catch(_){go.disabled=false;go.firstChild.textContent='Enviar minha ficha ';err.textContent='Não foi possível enviar agora. Tente de novo em instantes ou fale com a equipe pelo WhatsApp.';err.classList.add('on')}
 });
