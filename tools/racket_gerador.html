@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerar proposta · Feel the Beat Race x Racket Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--grad:linear-gradient(115deg,#CF3700,#DA0D41 35%,#351F5A 68%,#0096B5)}
+*{box-sizing:border-box}body{margin:0;font-family:Outfit,system-ui,sans-serif;background:#f6f4f8;color:#111}
+.top{background:#000;color:#fff;padding:28px 24px 34px;position:relative}.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--grad)}
+.in{max-width:760px;margin:0 auto}
+.top small{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ff9a6d}
+h1{font-size:clamp(30px,5vw,44px);font-weight:200;margin:10px 0 0;line-height:1.05}h1 b{font-weight:900}
+.top p{color:#ffffffb0;margin:12px 0 0;line-height:1.5}
+.card{background:#fff;border-radius:26px;padding:28px;margin:26px auto;box-shadow:0 20px 50px #351F5A14}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:620px){.g{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:7px;font-size:13.5px;font-weight:600}.full{grid-column:1/-1}
+input,select{font:inherit;font-weight:400;font-size:16px;padding:13px 14px;border:1px solid #d9d4e0;border-radius:14px;background:#fff}
+.hint{font-size:12.5px;font-weight:400;color:#777}
+.sum{margin-top:22px;border-radius:18px;background:#000;color:#fff;padding:18px 20px;display:grid;gap:6px}
+.sum small{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffffff90}.sum b{font-size:26px}.sum span{color:#ffffffc0;font-size:14px}
+.warn{color:#DA0D41;font-size:13.5px;margin-top:10px;min-height:1em}
+.out{margin-top:22px;display:grid;gap:12px}
+.link{font-size:14px;word-break:break-all;background:#f1eef5;border-radius:14px;padding:14px;color:#351F5A}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:13px 22px;font:800 14px Outfit,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.b1{background:var(--grad);color:#fff}.b2{background:#000;color:#fff}.b3{background:#fff;color:#000;border:1px solid #d9d4e0}
+.note{font-size:12.5px;color:#777;line-height:1.5}
+</style></head><body>
+<div class="top"><div class="in"><small>Equipe Feel the Beat</small><h1>Gerar proposta <b>Race x Racket Club</b></h1><p>Preencha os dados do cliente e envie o link. A proposta vale 4 dias a partir da data de envio e depois mostra "proposta encerrada".</p></div></div>
+<div class="in"><div class="card">
+  <div class="g">
+    <label class="full">Nome do cliente<input id="n" placeholder="Ex.: Carol Ferolla" autocomplete="off"></label>
+    <label>Condição<select id="c"><option value="i">Participante · 1º lote (R$ 620)</option><option value="s">Ex-alunos · SJ Club (R$ 580)</option><option value="g">Grupo de 3 ou mais (R$ 580)</option></select></label>
+    <label>Data de envio<input id="d" type="date"></label>
+    <label>Participantes<input id="p" type="number" min="0" value="1"></label>
+    <label>Acompanhantes<span class="hint">Café da manhã e talk, R$ 340 cada</span><input id="a" type="number" min="0" value="0"></label>
+  </div>
+  <div class="sum"><small>Investimento total</small><b id="tot">R$ 620</b><span id="det"></span><span id="val"></span></div>
+  <p class="warn" id="warn"></p>
+  <div class="out">
+    <div class="link" id="lnk"></div>
+    <div class="row"><button class="btn b1" id="cp" type="button">Copiar link</button><a class="btn b2" id="wa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><a class="btn b3" id="op" target="_blank" rel="noopener">Abrir proposta</a></div>
+    <p class="note">O link abre a proposta em feelthebeatglobal.com.br. O botão "Quero confirmar minha vaga" da proposta leva para a ficha de inscrição, que já chega preenchida com o nome e o resumo da proposta.</p>
+  </div>
+</div></div>
+<script>
+const SALT='FTB-RC-2027-sj',VALID=4,ANCHOR=680,PRICE={i:620,s:580,g:580},ACOMP=340,BASE='https://feelthebeatglobal.com.br/r/';
+const LAB={i:'Participante · 1º lote',s:'Ex-alunos · SJ Club',g:'Grupo de 3 ou mais'};
+const h53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const mkK=o=>{const d=Math.round(Date.parse(o.d+'T00:00:00Z')/864e5).toString(36);const s=[String(o.n||'').replace(/~/g,'-'),o.p,o.c,o.a,d].join('~');const b=btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return b+'.'+h53(SALT+b).slice(0,6)};
+const $=id=>document.getElementById(id),R=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+const today=new Date(Date.now()-3*36e5).toISOString().slice(0,10);$('d').value=today;
+let url='';
+function upd(){
+  const n=$('n').value.trim(),c=$('c').value,p=Math.max(0,parseInt($('p').value)||0),a=Math.max(0,parseInt($('a').value)||0),d=$('d').value||today;
+  const tot=p*PRICE[c]+a*ACOMP;$('tot').textContent=R(tot);
+  $('det').textContent=(p?p+' × '+R(PRICE[c])+' ('+LAB[c]+', de '+R(ANCHOR)+')':'')+(p&&a?' + ':'')+(a?a+' × '+R(ACOMP)+' (acompanhante)':'');
+  const e=new Date(d+'T12:00:00');e.setDate(e.getDate()+VALID);$('val').textContent='Válida até '+e.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  let w='';if(!n)w='Coloque o nome do cliente.';else if(p+a<1)w='Coloque pelo menos 1 participante ou acompanhante.';else if(c==='g'&&p<3)w='A condição de grupo vale a partir de 3 participantes.';
+  $('warn').textContent=w;
+  url=w?'':BASE+'?k='+mkK({n,p,c,a,d});
+  $('lnk').textContent=url||'O link aparece aqui quando os dados estiverem completos.';
+  const first=n.split(/\s+/)[0]||'';
+  const msg='Olá'+(first?', '+first:'')+'! Aqui está a sua proposta para o Feel the Beat Race x Racket Club, no dia 28 de fevereiro de 2027, no Racket Club Morumbi. Ela vale até '+e.toLocaleDateString('pt-BR')+':\n'+url;
+  $('wa').href=url?'https://wa.me/?text='+encodeURIComponent(msg):'#';$('op').href=url||'#';
+  [$('cp'),$('wa'),$('op')].forEach(x=>x.style.opacity=url?1:.4);
+}
+['n','c','p','a','d'].forEach(id=>$(id).addEventListener('input',upd));upd();
+$('cp').addEventListener('click',async()=>{if(!url)return;try{await navigator.clipboard.writeText(url);$('cp').textContent='Link copiado'}catch(_){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');$('cp').textContent='Link copiado'}catch(e){}t.remove()}setTimeout(()=>$('cp').textContent='Copiar link',1800)});
+</script>
+</body></html>
