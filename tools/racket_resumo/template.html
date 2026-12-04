@@ -55,6 +55,14 @@ h2 b{font-weight:900}
 .dg b{display:block;font-family:DotGothic16,monospace;font-size:clamp(34px,6vw,52px);line-height:1;color:#fff;text-shadow:0 0 16px #DA0D41}
 .dg small{font-family:DotGothic16,monospace;font-size:10px;letter-spacing:.24em;color:#ffffff99}
 @media(max-width:520px){.digits{gap:6px}.dg{min-width:0;padding:8px 9px 6px}}
+/* contagem do evento */
+.count{background:#0B0A0D;color:#fff;padding:26px 0 32px}
+.count .in{display:flex;flex-direction:column;gap:8px}
+.faltam{font-family:DotGothic16,monospace;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#ff7a4d}
+.cdrow{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+.count .digits{justify-content:flex-start;margin-top:0}
+.count p{max-width:420px;font-size:19px;line-height:1.4}
+.count p b{color:#ff4d6d;font-weight:600}
 /* faixa */
 .mq{background:#0B0A0D;color:#fff;overflow:hidden;padding:16px 0;border-top:4px solid transparent;border-image:var(--grad) 1}
 .mqt{display:flex;width:max-content;animation:mq 40s linear infinite}
@@ -208,11 +216,16 @@ footer .in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </div>
 </div><div class="bar"></div></header>
 
+<div class="count"><div class="in">
+  <span class="faltam">Faltam</span>
+  <div class="cdrow"><div class="digits" id="evcd"></div>
+  <p>para a manhã começar no Racket Club Morumbi.<br><b>As vagas são limitadas por atividade.</b></p></div>
+</div></div>
+
 <section class="cli" id="cli"><div class="in">
   <span class="ptag">Proposta personalizada</span>
   <p class="cname" id="cname"></p>
   <p class="cvalid" id="cvalid"></p>
-  <div class="digits" data-cd></div>
 </div></section>
 
 <div class="mq" aria-hidden="true"><div class="mqt" id="mqt"></div></div>
@@ -315,11 +328,11 @@ footer .in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <span class="lbl">Investimento</span>
   <h2>Seu lugar <b class="gt">na manhã</b></h2>
   <div class="price" id="pvrows"></div>
-  <div class="vbox"><div><small>Proposta válida até</small><b id="pvdate"></b></div><div class="digits" data-cd></div></div>
   <ul class="terms">
     <li>Pagamento por Pix à vista ou parcelado no boleto bancário, com quitação até 20 dias antes do evento.</li>
     <li>As vagas são limitadas por atividade e confirmadas por ordem de pagamento.</li>
     <li>Quem garante antes escolhe primeiro as atividades da trilha.</li>
+    <li id="tvalid">Esta proposta é válida por 4 dias a partir do envio.</li>
   </ul>
   <div style="margin-top:26px"><a class="btn" id="ctaF2" href="https://inscricao.feelthebeatglobal.com.br/racket/" target="_blank" rel="noopener">Quero confirmar minha inscrição <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
@@ -357,6 +370,7 @@ footer .in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 (function(){
 const w=['Pickleball','Beach Tennis','Vôlei','Padel','Cardio Tênis','Elástico','Funcional','Yoga e meditação','Mindfulness','Talk com Surama Jurdi','Café da manhã Frutaria Beach','Networking qualificado'];
 const m=document.getElementById('mqt');const s=w.map(x=>'<span>'+x+'</span>').join('');m.innerHTML=s+s;
+const ev=document.getElementById('evcd'),pd=(n,l)=>String(n).padStart(l,'0');const etk=()=>{if(!document.body.contains(ev))return;const ms=Math.max(0,new Date('2027-02-28T07:00:00-03:00')-Date.now());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,mi=Math.floor(ms/6e4)%60;ev.innerHTML=`<div class="dg"><b>${pd(d,3)}</b><small>DIAS</small></div><div class="dg"><b>${pd(h,2)}</b><small>HORAS</small></div><div class="dg"><b>${pd(mi,2)}</b><small>MIN</small></div>`};etk();setInterval(etk,30000);
 const v=document.getElementById('bgv');if(v){v.src='../m/banner2.mp4';v.play&&v.play().catch(()=>{})}
 const vs=[...document.querySelectorAll('video[data-src]')];const go=x=>{x.src=x.dataset.src;delete x.dataset.src;x.play&&x.play().catch(()=>{})};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);io.unobserve(e.target)}}),{rootMargin:'300px 0px'});vs.forEach(x=>io.observe(x))}else vs.forEach(go);
@@ -390,9 +404,7 @@ if(o.a)rows+=`<div class="prow"><span><small>Acompanhante</small>Café da manhã
 rows+=`<div class="prow total"><span>Investimento total</span><b>${R(o.p*per+o.a*ACOMP)}</b></div>`;
 document.getElementById('pvrows').innerHTML=rows;
 const exp=expOf(o.d),sd=exp.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',timeZone:'America/Sao_Paulo'});
-document.getElementById('pvdate').textContent=sd;document.getElementById('cvalid').textContent='Proposta válida até '+sd;
-const cds=[...document.querySelectorAll('[data-cd]')],p2=n=>String(n).padStart(2,'0');
-const tick=()=>{let ms=Math.max(0,exp-Date.now());const D=Math.floor(ms/864e5);ms-=D*864e5;const H=Math.floor(ms/36e5);ms-=H*36e5;const M=Math.floor(ms/6e4);const S=Math.floor((ms-M*6e4)/1e3);const h=`<div class="dg"><b>${p2(D)}</b><small>DIAS</small></div><div class="dg"><b>${p2(H)}</b><small>HORAS</small></div><div class="dg"><b>${p2(M)}</b><small>MIN</small></div><div class="dg"><b>${p2(S)}</b><small>SEG</small></div>`;cds.forEach(e=>e.innerHTML=h)};tick();setInterval(tick,1000);
+document.getElementById('cvalid').textContent='Proposta válida até '+sd;document.getElementById('tvalid').textContent='Esta proposta é válida até '+sd+'.';
 ['ctaF','ctaF2'].forEach(i=>{document.getElementById(i).href='https://inscricao.feelthebeatglobal.com.br/racket/?k='+encodeURIComponent(K)});
 })();
 </script>
