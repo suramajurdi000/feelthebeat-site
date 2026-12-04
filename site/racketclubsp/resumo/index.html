@@ -127,6 +127,22 @@ h2 b{font-weight:900}
 .talk p{margin:12px 0 16px;color:#ffffffd6}
 .talk .chips span{background:#ffffff0d;border-color:#ffffff40;color:#fff}
 @media(max-width:760px){.talk{grid-template-columns:1fr}.talk .ph{min-height:0;aspect-ratio:16/10}}
+/* convidados */
+.guests{margin-top:14px;border-radius:26px;background:#151318;border:1px solid #2a2730;padding:28px}
+.guests h3{font-size:clamp(24px,3.2vw,32px);font-weight:800;line-height:1.08;margin-top:10px}.guests h3 i{font-style:normal;font-weight:200}
+.guests>p{margin:10px 0 0;color:#ffffffd6;max-width:720px}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+@media(max-width:760px){.gg{grid-template-columns:1fr}}
+.gc{position:relative;border-radius:20px;overflow:hidden;background:#0B0A0D;border:1px solid #2a2730}
+.gc .gp{position:relative;aspect-ratio:4/3.4;display:grid;place-items:end center;overflow:hidden;background:radial-gradient(circle at 50% 38%,#DA0D4155,transparent 60%),linear-gradient(160deg,#CF370033,#351F5A88 60%,#0096B544)}
+.gc .gp svg{width:52%;height:auto;opacity:.9;margin-bottom:-2px;filter:drop-shadow(0 10px 30px #0008)}
+.gc .gp b{position:absolute;font-size:clamp(70px,9vw,110px);font-weight:900;color:#ffffff1a;right:14px;bottom:-14px;line-height:1}
+.gc .soon{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.2em;background:#000;color:#fff;padding:6px 11px;border-radius:999px}
+.gc .soon::before{content:"";width:7px;height:7px;border-radius:50%;background:#DA0D41;box-shadow:0 0 8px #DA0D41;animation:bl 1.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.25}}
+.gc .gt2{padding:14px 16px 16px;border-top:4px solid transparent;border-image:var(--grad) 1}
+.gc .gt2 small{display:block;font-size:11px;letter-spacing:.18em;font-weight:700;color:#ff7a4d;text-transform:uppercase}
+.gc .gt2 strong{display:block;font-size:17px;margin-top:2px}
 /* lugar */
 .place{position:relative;border-radius:26px;overflow:hidden;margin-top:28px;color:#fff;min-height:380px;display:flex;align-items:flex-end}
 .place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -278,6 +294,12 @@ footer .in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <div class="stats"><div><b>25+</b><span>anos de atuação</span></div><div><b>80+</b><span>missões e programas internacionais</span></div><div><b>4.500+</b><span>líderes</span></div><div><b>300 mil+</b><span>profissionais impactados</span></div></div>
     </div>
   </article>
+  <div class="guests">
+    <span class="lbl">Convidados especiais</span>
+    <h3>Grandes nomes <i>no palco do talk</i></h3>
+    <p>Atletas de alta performance, entre os melhores do Brasil, sobem ao palco com Surama Jurdi para contar as escolhas e decisões que sustentam uma carreira de alto nível. Os nomes serão revelados em breve.</p>
+    <div class="gg"><div class="gc"><div class="gp"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="32" r="22" fill="#ffffff26" stroke="#ffffff66" stroke-width="2"/><path d="M8 108c4-26 22-40 42-40s38 14 42 40" fill="#ffffff26" stroke="#ffffff66" stroke-width="2"/></svg><b>?</b><span class="soon">EM BREVE</span></div><div class="gt2"><small>Atleta convidado</small><strong>Nome revelado em breve</strong></div></div><div class="gc"><div class="gp"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="32" r="22" fill="#ffffff26" stroke="#ffffff66" stroke-width="2"/><path d="M8 108c4-26 22-40 42-40s38 14 42 40" fill="#ffffff26" stroke="#ffffff66" stroke-width="2"/></svg><b>?</b><span class="soon">EM BREVE</span></div><div class="gt2"><small>Atleta convidada</small><strong>Nome revelado em breve</strong></div></div><div class="gc"><div class="gp"><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="32" r="22" fill="#ffffff26" stroke="#ffffff66" stroke-width="2"/><path d="M8 108c4-26 22-40 42-40s38 14 42 40" fill="#ffffff26" stroke="#ffffff66" stroke-width="2"/></svg><b>?</b><span class="soon">EM BREVE</span></div><div class="gt2"><small>Convidado especial</small><strong>Nome revelado em breve</strong></div></div></div>
+  </div>
   <div class="talk">
     <div class="ph"><img src="../m/talk.jpg" alt="Surama Jurdi no talk do Feel the Beat" loading="lazy"></div>
     <div class="tx">
