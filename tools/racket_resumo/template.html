@@ -321,6 +321,7 @@ footer .in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <li>As vagas são limitadas por atividade e confirmadas por ordem de pagamento.</li>
     <li>Quem garante antes escolhe primeiro as atividades da trilha.</li>
   </ul>
+  <div style="margin-top:26px"><a class="btn" id="ctaF2" href="https://inscricao.feelthebeatglobal.com.br/racket/" target="_blank" rel="noopener">Quero confirmar minha inscrição <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
 
 <section class="cta"><div class="in">
@@ -392,7 +393,7 @@ const exp=expOf(o.d),sd=exp.toLocaleDateString('pt-BR',{day:'2-digit',month:'lon
 document.getElementById('pvdate').textContent=sd;document.getElementById('cvalid').textContent='Proposta válida até '+sd;
 const cds=[...document.querySelectorAll('[data-cd]')],p2=n=>String(n).padStart(2,'0');
 const tick=()=>{let ms=Math.max(0,exp-Date.now());const D=Math.floor(ms/864e5);ms-=D*864e5;const H=Math.floor(ms/36e5);ms-=H*36e5;const M=Math.floor(ms/6e4);const S=Math.floor((ms-M*6e4)/1e3);const h=`<div class="dg"><b>${p2(D)}</b><small>DIAS</small></div><div class="dg"><b>${p2(H)}</b><small>HORAS</small></div><div class="dg"><b>${p2(M)}</b><small>MIN</small></div><div class="dg"><b>${p2(S)}</b><small>SEG</small></div>`;cds.forEach(e=>e.innerHTML=h)};tick();setInterval(tick,1000);
-document.getElementById('ctaF').href='https://inscricao.feelthebeatglobal.com.br/racket/?k='+encodeURIComponent(K);
+['ctaF','ctaF2'].forEach(i=>{document.getElementById(i).href='https://inscricao.feelthebeatglobal.com.br/racket/?k='+encodeURIComponent(K)});
 })();
 </script>
 </body></html>
