@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Proposta · Feel the Beat Race x Racket Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{--lar:#CF3700;--rosa:#DA0D41;--roxo:#351F5A;--azul:#0096B5;--tinta:#0B0A0D;--gelo:#F9F9F9;--line:#00000014;
+--grad:linear-gradient(90deg,#CF3700,#DA0D41 35%,#351F5A 68%,#0096B5);--quente:linear-gradient(90deg,#CF3700,#DA0D41);
+--gtx:linear-gradient(90deg,#ff5626,#ff2e66 38%,#9a63e0 70%,#1fb8d8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--gelo);color:var(--tinta);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+.in{max-width:1060px;margin:0 auto;padding:0 20px}
+section{padding:68px 0}
+@media(max-width:640px){section{padding:50px 0}}
+.lbl{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--lar)}
+.lbl::before{content:"";width:26px;height:4px;border-radius:4px;background:var(--grad)}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.06;font-weight:200;letter-spacing:-.025em;margin:14px 0 14px;text-wrap:balance}
+h2 b{font-weight:900}
+.gt{font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k .gt{background:var(--gtx);-webkit-background-clip:text;background-clip:text}
+.lead{font-size:17px;color:#333;max-width:760px;text-wrap:pretty}
+.k{background:#0B0A0D;color:#fff}.k .lead{color:#ffffffd0}.k .lbl{color:#ff7a4d}
+.w{background:#fff}
+.wm{aspect-ratio:1200/241;background:currentColor;-webkit-mask:url(MASK) center/contain no-repeat;mask:url(MASK) center/contain no-repeat}
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:800;font-size:16px;padding:17px 30px;border-radius:999px;background:var(--quente);color:#fff;text-decoration:none;box-shadow:0 14px 34px #da0d4145;white-space:nowrap;border:0;cursor:pointer}
+.btn svg{width:20px;height:20px}
+/* capa */
+.cover{position:relative;color:#fff;background:#0B0A0D url(../m/banner2.jpg) center/cover;padding:0;overflow:hidden}
+.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0b0a0dd9,#0b0a0db0 55%,#0b0a0df2)}
+.cover .in{position:relative;z-index:2;padding-top:60px;padding-bottom:60px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cover .wm{width:min(330px,76vw);color:#fff}
+.race{font-size:14px;letter-spacing:.36em;text-transform:uppercase;font-weight:500;margin-top:14px}
+.race b{font-weight:900}.rcx{font-weight:900;color:#ff7a4d;margin:0 .2em}
+.tag{margin-top:26px;font-size:12px;letter-spacing:.32em;font-weight:700;text-transform:uppercase;padding:8px 16px;border:1.5px solid #ffffff70;border-radius:999px}
+.para{margin-top:18px;font-size:clamp(24px,3.6vw,36px);font-weight:200;line-height:1.15;text-wrap:balance}
+.para b{font-weight:800}
+.facts{margin-top:30px;display:grid;grid-template-columns:repeat(4,auto);gap:12px 34px;justify-content:center}
+.facts div{display:flex;flex-direction:column;align-items:center}
+.facts small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.facts b{font-size:17px;font-weight:700}
+@media(max-width:640px){.facts{grid-template-columns:1fr 1fr}}
+.cover .bar{position:absolute;z-index:2;left:0;right:0;bottom:0;height:8px;background:var(--grad)}
+/* cliente */
+.cli{background:#fff;text-align:center;padding:44px 0 40px}
+.cli .in{display:flex;flex-direction:column;align-items:center}
+.ptag{font-size:12px;letter-spacing:.32em;font-weight:700;text-transform:uppercase;color:var(--azul)}
+.cname{margin-top:10px;font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.cvalid{margin-top:10px;font-size:15px;color:#555}
+.digits{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.dg{background:#0b0b0b;border:1px solid #222;border-radius:14px;padding:10px 14px 8px;text-align:center;min-width:74px}
+.dg b{display:block;font-family:DotGothic16,monospace;font-size:clamp(34px,6vw,52px);line-height:1;color:#fff;text-shadow:0 0 16px #DA0D41}
+.dg small{font-family:DotGothic16,monospace;font-size:10px;letter-spacing:.24em;color:#ffffff99}
+@media(max-width:520px){.digits{gap:6px}.dg{min-width:0;padding:8px 9px 6px}}
+/* faixa */
+.mq{background:#0B0A0D;color:#fff;overflow:hidden;padding:16px 0;border-top:4px solid transparent;border-image:var(--grad) 1}
+.mqt{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mqt span{font-weight:800;font-size:clamp(18px,2.4vw,24px);text-transform:uppercase;letter-spacing:.04em;padding:0 18px;white-space:nowrap}
+.mqt span:nth-child(even){font-weight:200;color:#ff7a4d}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mqt{animation:none}}
+/* por que ir */
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+@media(max-width:860px){.reels{grid-template-columns:1fr 1fr}}
+.reel{position:relative;aspect-ratio:9/14;border-radius:22px;overflow:hidden;background:#000}
+.reel video,.reel img{width:100%;height:100%;object-fit:cover}
+.reel .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 16px;background:linear-gradient(180deg,transparent,#000c);color:#fff}
+.reel .cap b{display:block;font-size:17px;line-height:1.2}
+.reel .cap span{font-size:13px;opacity:.88}
+.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:760px){.beats{grid-template-columns:1fr}}
+.beats div{background:#fff;border-radius:22px;padding:22px;box-shadow:0 0 0 1px var(--line)}
+.beats i{display:block;width:40px;height:6px;border-radius:6px;background:var(--grad);margin-bottom:14px}
+.beats small{display:block;font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--azul)}
+.beats b{display:block;font-size:19px;line-height:1.2;margin:2px 0 6px}
+.beats span{font-size:14.5px;color:#333}
+.theme{margin-top:12px;border-radius:22px;padding:22px 26px;background:#0B0A0D;color:#fff;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.theme small{font-size:11px;letter-spacing:.24em;font-weight:700;color:#ff7a4d}
+.theme p{font-size:clamp(20px,2.6vw,28px);font-weight:200;line-height:1.15}
+.theme p b{font-weight:900}
+/* manhã */
+.days{margin-top:24px;border-top:1px solid var(--line)}
+.day{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.day .d{font-weight:800;font-size:15px}
+.day .d small{display:block;font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--lar)}
+.day p{color:#333}
+.day.hl{background:linear-gradient(90deg,#DA0D410d,transparent)}
+@media(max-width:640px){.day{grid-template-columns:1fr;gap:4px}}
+.mods{margin-top:16px;display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media(max-width:760px){.mods{grid-template-columns:1fr}}
+.mod{border-radius:20px;padding:18px 20px;background:#f4f2f6}
+.mod small{display:block;font-size:11px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #0000001a}
+.fn{margin-top:12px;font-size:14px;color:#555}
+/* quem conduz */
+.lead-pass{margin-top:30px;display:grid;grid-template-columns:40% 1fr;border-radius:26px;overflow:hidden;background:#fff;color:#000}
+.lead-pass .ph{position:relative;min-height:420px;background:#222}
+.lead-pass .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.role{position:absolute;left:12px;top:12px;font-size:10px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;background:#000;color:#fff;padding:5px 10px;border-radius:999px}
+.lead-pass .bd{padding:30px 32px 26px;position:relative}
+.lead-pass .bd::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--grad)}
+.lead-pass h3{font-size:32px;font-weight:800;line-height:1.1}.lead-pass h3 i{font-style:normal;font-weight:200}
+.sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);font-weight:600;margin:6px 0 12px}
+.lead-pass p{font-size:15px;line-height:1.6;color:#222}.lead-pass p+p{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border-top:1px solid #e6e6e6}
+.stats>div{padding:14px 12px 4px 0;border-right:1px solid #e6e6e6;margin-right:12px}
+.stats>div:last-child{border-right:0;margin-right:0}
+.stats b{display:block;font-size:28px;font-weight:900;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#555;font-weight:600;line-height:1.35}
+@media(max-width:760px){.lead-pass{grid-template-columns:1fr}.lead-pass .ph{min-height:0;aspect-ratio:4/4.2}.lead-pass .bd{padding:22px 18px}.lead-pass h3{font-size:26px}.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(2){border-right:0;margin-right:0}.stats>div:nth-child(n+3){border-top:1px solid #e6e6e6}}
+.talk{margin-top:14px;display:grid;grid-template-columns:1fr 1.1fr;border-radius:26px;overflow:hidden;background:#151318;border:1px solid #2a2730}
+.talk .ph{position:relative;min-height:300px}.talk .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.talk .tx{padding:30px 28px}
+.talk h3{font-size:28px;font-weight:800;line-height:1.08}.talk h3 i{font-style:normal;font-weight:200}
+.talk p{margin:12px 0 16px;color:#ffffffd6}
+.talk .chips span{background:#ffffff0d;border-color:#ffffff40;color:#fff}
+@media(max-width:760px){.talk{grid-template-columns:1fr}.talk .ph{min-height:0;aspect-ratio:16/10}}
+/* lugar */
+.place{position:relative;border-radius:26px;overflow:hidden;margin-top:28px;color:#fff;min-height:380px;display:flex;align-items:flex-end}
+.place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.place::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 30%,#000d)}
+.place .tx{position:relative;z-index:2;padding:26px;width:100%}
+.place .nums{display:flex;gap:26px;flex-wrap:wrap;margin-top:12px}
+.place .nums b{display:block;font-size:30px;font-weight:900;line-height:1}
+.place .nums span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+/* incluso */
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:24px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.list{list-style:none;columns:2;column-gap:28px}
+@media(max-width:640px){.list{columns:1}}
+.list li{break-inside:avoid;display:flex;gap:10px;padding:8px 0;font-size:15px}
+.list li::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;border-radius:50%;background:#DA0D41 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.side{display:grid;gap:12px;align-self:start}
+.out{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.out h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.out .list{columns:1}
+.out.ac .list li::before{background-color:var(--azul)}
+.out.yo .list li::before{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12h10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/13px no-repeat}
+/* frase */
+.quote{padding:64px 0;background:var(--gelo)}
+.quote p{font-size:clamp(26px,3.8vw,40px);line-height:1.15;font-weight:200;letter-spacing:-.015em;text-wrap:balance}
+.quote p b{font-weight:800}
+/* investimento */
+.inv{background:#0B0A0D;color:#fff}
+.price{margin-top:24px;background:#fff;color:#000;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 30px 60px #0006}
+.price::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--grad)}
+.prow{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:16px 26px;border-bottom:1px solid var(--line)}
+.prow:first-child{padding-top:30px}
+.prow span{color:#333}
+.prow small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--rosa);margin-bottom:3px}
+.prow b{font-size:18px;white-space:nowrap}
+.prow s{color:#999;font-weight:400;margin-right:8px}
+.prow.total{background:#f4f2f6;border-bottom:0;padding:22px 26px}
+.prow.total span{font-weight:700;color:#000;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.prow.total b{font-size:clamp(28px,4vw,38px);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:520px){.prow{flex-direction:column;align-items:flex-start;gap:4px}.prow.total{flex-direction:row;align-items:center}}
+.vbox{margin-top:14px;border-radius:22px;padding:20px 24px;background:#ffffff0d;border:1px solid #ffffff26;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.vbox small{display:block;font-size:11px;letter-spacing:.22em;font-weight:700;color:#ff7a4d;text-transform:uppercase}
+.vbox b{font-size:22px}
+.vbox .digits{margin-top:0}
+.terms{list-style:none;margin-top:20px;display:grid;gap:10px}
+.terms li{display:flex;gap:10px;font-size:15px;color:#ffffffe0}
+.terms li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:50%;background:#ff7a4d}
+/* cta */
+.cta{text-align:center;background:#fff}
+.cta .lead{margin:0 auto}
+.cta .row{margin-top:24px}
+.scar{margin-top:14px;font-size:14px;color:#555}
+/* logística */
+.logi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+@media(max-width:800px){.logi{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.logi{grid-template-columns:1fr}}
+.lg-i{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.lg-i b{display:block;font-size:15px;margin-bottom:4px}
+.lg-i p{font-size:14px;color:#444}
+.lg-i a{color:inherit}
+/* fechamento */
+.close{background:#0B0A0D;color:#fff;text-align:center;padding:84px 0}
+.close h2{font-size:clamp(24px,3.4vw,34px)}.close h2 b{color:#fff}
+.close .big{margin-top:12px;font-size:clamp(30px,4.6vw,50px);line-height:1.08;font-weight:200;letter-spacing:-.02em;text-wrap:balance}
+.close .big b{font-weight:900;background:var(--gtx);-webkit-background-clip:text;background-clip:text;color:transparent}
+.close .he{margin-top:26px;font-size:12px;letter-spacing:.3em;font-weight:700;color:#ffffff99}
+footer{background:#000;color:#ffffffb0;font-size:13px;padding:22px 0}
+footer .in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* aviso */
+.pmsg{min-height:70vh;display:flex;align-items:center;text-align:center;background:#fff}
+.pmsg .in{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pmsg p{color:#444;max-width:560px}
+.pmsg a.lk{color:#444}
+</style>
+</head>
+<body>
+
+<header class="cover"><video id="bgv" muted loop playsinline autoplay preload="auto" poster="../m/banner2.jpg" aria-hidden="true"></video><div class="in">
+  <div class="wm" role="img" aria-label="Feel the Beat by Surama Jurdi"></div>
+  <div class="race"><b>Race</b> <span class="rcx">x</span> Racket Club</div>
+  <span class="tag">Proposta comercial</span>
+  <p class="para">Sua vaga no <b>Feel the Beat Race x Racket Club</b></p>
+  <div class="facts">
+    <div><small>Data</small><b>Domingo, 28 fev 2027</b></div>
+    <div><small>Horário</small><b>7h às 13h</b></div>
+    <div><small>Local</small><b>Racket Club Morumbi</b></div>
+    <div><small>Formato</small><b>A trilha que você escolhe</b></div>
+  </div>
+</div><div class="bar"></div></header>
+
+<section class="cli" id="cli"><div class="in">
+  <span class="ptag">Proposta personalizada</span>
+  <p class="cname" id="cname"></p>
+  <p class="cvalid" id="cvalid"></p>
+  <div class="digits" data-cd></div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div class="mqt" id="mqt"></div></div>
+
+<section><div class="in">
+  <span class="lbl">Por que ir</span>
+  <h2>Uma manhã para começar 2027 <b class="gt">em uma nova batida</b></h2>
+  <p class="lead">O Feel the Beat volta a São Paulo em um formato inédito. Movimento, Meditação | Foco e Escolhas num circuito pensado minuto a minuto, no primeiro clube de São Paulo dedicado aos esportes de raquete. Você escolhe as modalidades, monta a sua própria programação e fecha a manhã no talk com Surama Jurdi e atletas convidados.</p>
+  <div class="reels">
+    <div class="reel"><video data-src="../m/movimento.mp4" poster="../m/movimento.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Movimento</b><span>Sete modalidades para você escolher três</span></div></div>
+    <div class="reel"><video data-src="../m/elastico2.mp4" poster="../m/elastico2.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Elástico</b><span>O treino da rotina da Surama</span></div></div>
+    <div class="reel"><video data-src="../m/energia-alta.mp4" poster="../m/energia-alta.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Energia alta</b><span>Para levar para a rotina e para o ano</span></div></div>
+    <div class="reel"><video data-src="../m/networking.mp4" poster="../m/networking.jpg" muted loop playsinline preload="none"></video><div class="cap"><b>Networking qualificado</b><span>Empresários, líderes e executivos</span></div></div>
+  </div>
+  <div class="beats">
+    <div><i></i><small>01 · MOVEMENT</small><b>Movimento</b><span>Três atividades para colocar o corpo em ação e sentir na prática que qualquer movimento eleva a energia.</span></div>
+    <div><i></i><small>02 · MEDITATION | FOCUS</small><b>Meditação | Foco</b><span>Meditação guiada por Surama Jurdi, yoga e uma atividade de mindfulness para treinar a atenção.</span></div>
+    <div><i></i><small>03 · CHOICES</small><b>Escolhas</b><span>Da trilha que você monta ao talk sobre as decisões que sustentam resultados de alto nível.</span></div>
+  </div>
+  <div class="theme"><small>TEMA DO DIA</small><p>Tudo que ganha atenção <b>ganha poder</b></p></div>
+</div></section>
+
+<section class="w"><div class="in">
+  <span class="lbl">A manhã</span>
+  <h2>A sua manhã <b>em resumo</b></h2>
+  <div class="days">
+    <div class="day"><div class="d">Chegada<small>Credenciamento e kit</small></div><p>Você retira o seu kit do participante e já pode aproveitar o café da manhã da Frutaria Beach.</p></div>
+    <div class="day"><div class="d">Abertura<small>Para todos</small></div><p>Surama Jurdi abre a manhã, apresenta os 7 princípios do Feel the Beat e o tema do dia: foco.</p></div>
+    <div class="day"><div class="d">Foco<small>Para todos</small></div><p>Meditação guiada por Surama Jurdi e aula de yoga para desacelerar por dentro e chegar inteiro ao circuito.</p></div>
+    <div class="day hl"><div class="d">Circuito<small>A sua trilha</small></div><p>3 atividades de movimento e 1 de mindfulness, todas com horário, quadra e professores definidos.</p></div>
+    <div class="day"><div class="d">Conquista<small>Para todos</small></div><p>Quem conclui a trilha recebe a medalha Feel the Beat e encontra o grupo para o networking, com o café ainda servido.</p></div>
+    <div class="day"><div class="d">Talk<small>Para todos</small></div><p>Surama Jurdi conversa com atletas de alta performance, entre os melhores do Brasil, sobre escolhas, disciplina e superação, e abre para as perguntas do público.</p></div>
+  </div>
+  <div class="mods">
+    <div class="mod"><small>Movimento · escolha 3</small><div class="chips"><span>Pickleball</span><span>Beach Tennis</span><span>Vôlei</span><span>Padel</span><span>Cardio Tênis</span><span>Elástico</span><span>Funcional</span></div></div>
+    <div class="mod"><small>Mindfulness · escolha 1</small><div class="chips"><span>Meditação</span><span>Mindful Painting</span></div></div>
+  </div>
+  <p class="fn">Depois da inscrição, você escolhe uma atividade para cada horário do circuito. Cada modalidade tem vagas limitadas, e quem garante antes escolhe primeiro.</p>
+</div></section>
+
+<section class="k"><div class="in">
+  <span class="lbl">Quem conduz</span>
+  <h2>Quem faz a manhã <b class="gt">acontecer</b></h2>
+  <p class="lead">Cada atividade é conduzida por professores do Racket Club e especialistas convidados, para quem está começando e para quem já joga há anos. Ao lado deles, a equipe do Feel the Beat acompanha a sua trilha do credenciamento ao talk.</p>
+  <article class="lead-pass">
+    <div class="ph"><img src="../b/32099d0da70760f3916e8423dc95efa0.jpg" alt="Surama Jurdi"><span class="role">Idealizadora</span></div>
+    <div class="bd"><h3>Surama <i>Jurdi</i></h3><div class="sub">Fundadora do Feel the Beat Global, da Surama Jurdi Academy e da IWE · Incentive World Experience</div>
+      <p>Com mais de 25 anos de atuação em educação empresarial, leva empresários e líderes para “estudar o mundo no mundo”, com visitas técnicas exclusivas às empresas que são referência mundial. Ao longo desse caminho, entrevistou grandes empresários, líderes espirituais e de governo, astronautas e atletas de alta performance.</p>
+      <p>Hoje, à frente do Feel the Beat Global, leva pelo mundo a filosofia de vida que criou para pessoas, líderes e equipes viverem com energia e alta produtividade, um movimento que já passou por 7 países.</p>
+      <div class="stats"><div><b>25+</b><span>anos de atuação</span></div><div><b>80+</b><span>missões e programas internacionais</span></div><div><b>4.500+</b><span>líderes</span></div><div><b>300 mil+</b><span>profissionais impactados</span></div></div>
+    </div>
+  </article>
+  <div class="talk">
+    <div class="ph"><img src="../m/talk.jpg" alt="Surama Jurdi no talk do Feel the Beat" loading="lazy"></div>
+    <div class="tx">
+      <span class="lbl">Talk com Surama Jurdi</span>
+      <h3>Escolhas <i>e decisões</i></h3>
+      <p>Quem conhece Surama Jurdi faz sempre a mesma pergunta: como ela tem tanta energia para dar conta de tudo o que faz? No talk, ela responde, e depois entrevista atletas de alta performance sobre as escolhas que sustentam uma carreira de alto nível.</p>
+      <div class="chips"><span>Energia alta</span><span>Escolhas</span><span>Disciplina</span><span>Resultados sustentáveis</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="w"><div class="in">
+  <span class="lbl">O lugar</span>
+  <h2>Racket Club <b>Morumbi</b></h2>
+  <p class="lead">O primeiro clube de São Paulo dedicado aos esportes de raquete, com estrutura premium e quadras para cada modalidade.</p>
+  <div class="place"><img src="../m/n_c1.jpg" alt="Racket Club Morumbi"><div class="tx">
+    <b>Av. Morumbi, 5200 · Morumbi, São Paulo</b>
+    <div class="nums"><div><b>7 mil m²</b><span>de clube</span></div><div><b>2</b><span>quadras de areia</span></div><div><b>2</b><span>quadras de padel</span></div><div><b>2</b><span>quadras de pickleball</span></div></div>
+  </div></div>
+</div></section>
+
+<section><div class="in">
+  <span class="lbl">O que está incluso</span>
+  <h2>Você chega. <b class="gt">A gente cuida do resto.</b></h2>
+  <div class="cols">
+    <div><ul class="list">
+      <li>Yoga e meditação de abertura</li>
+      <li>Circuito com 3 atividades de movimento e 1 de mindfulness</li>
+      <li>Professores e equipe técnica em cada quadra</li>
+      <li>Kit do participante</li>
+      <li>Medalha Feel the Beat para quem conclui a trilha</li>
+      <li>Café da manhã da Frutaria Beach, servido da chegada ao encerramento</li>
+      <li>Talk com Surama Jurdi e atletas convidados</li>
+      <li>Networking qualificado</li>
+    </ul></div>
+    <div class="side">
+      <div class="out ac"><h3>Acompanhante</h3><ul class="list"><li>Talk com Surama Jurdi e atletas convidados</li><li>Café da manhã da Frutaria Beach</li></ul></div>
+      <div class="out yo"><h3>Fica por sua conta</h3><ul class="list"><li>Estacionamento, com valet cobrado à parte</li><li>Chegar com disposição para aproveitar cada minuto da manhã</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="quote"><div class="in">
+  <p>Sucesso sem energia cobra um preço alto. <b>Em qualquer fase da vida, dá para virar esse jogo.</b></p>
+</div></section>
+
+<section class="inv" id="invest"><div class="in">
+  <span class="lbl">Investimento</span>
+  <h2>Seu lugar <b class="gt">na manhã</b></h2>
+  <div class="price" id="pvrows"></div>
+  <div class="vbox"><div><small>Proposta válida até</small><b id="pvdate"></b></div><div class="digits" data-cd></div></div>
+  <ul class="terms">
+    <li>Pagamento por Pix à vista ou parcelado no boleto bancário, com quitação até 20 dias antes do evento.</li>
+    <li>As vagas são limitadas por atividade e confirmadas por ordem de pagamento.</li>
+    <li>Quem garante antes escolhe primeiro as atividades da trilha.</li>
+  </ul>
+</div></section>
+
+<section class="cta"><div class="in">
+  <span class="lbl">Próximo passo</span>
+  <h2>Sua manhã <b class="gt">começa hoje</b></h2>
+  <p class="lead">Preencha a sua ficha de inscrição e a nossa equipe entra em contato para combinar a forma de pagamento.</p>
+  <div class="row"><a class="btn" id="ctaF" href="https://inscricao.feelthebeatglobal.com.br/racket/" target="_blank" rel="noopener">Quero confirmar minha vaga <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <p class="scar">Dúvidas? <a href="https://wa.me/5511942509557" target="_blank" rel="noopener" style="color:inherit">Fale com a nossa equipe pelo WhatsApp</a>.</p>
+</div></section>
+
+<section><div class="in">
+  <span class="lbl">Logística</span>
+  <h2>O que você <b>precisa saber</b></h2>
+  <div class="logi">
+    <div class="lg-i"><b>Endereço</b><p>Racket Club Morumbi, Av. Morumbi, 5200, Morumbi, São Paulo. <a href="https://maps.google.com/?q=Racket+Club+Av.+Morumbi+5200+S%C3%A3o+Paulo" target="_blank" rel="noopener">Como chegar</a></p></div>
+    <div class="lg-i"><b>Horário</b><p>Domingo, 28 de fevereiro de 2027, das 7h às 13h. O café da manhã começa a ser servido às 7h15.</p></div>
+    <div class="lg-i"><b>Estacionamento</b><p>O Racket Club oferece valet, cobrado à parte.</p></div>
+    <div class="lg-i"><b>O que vestir e levar</b><p>Roupa leve de treino, tênis confortável, protetor solar, boné e uma garrafinha de água. Se quiser, leve uma muda de roupa para o talk e o networking.</p></div>
+    <div class="lg-i"><b>Preciso saber jogar?</b><p>Não. Cada atividade é conduzida por um professor, para todos os níveis. Uma dica da Surama: escolha também algo que você nunca fez.</p></div>
+    <div class="lg-i"><b>Preparo físico</b><p>As atividades são adaptadas a todos os níveis e cada pessoa vive a manhã no próprio ritmo. Se você tem alguma restrição de saúde, converse com o seu médico antes e avise o professor no dia.</p></div>
+  </div>
+</div></section>
+
+<section class="close"><div class="in">
+  <h2><b>Daqui a um ano,</b> você vai estar em algum lugar.</h2>
+  <p class="big">Pode ser no ritmo de hoje ou <b>com o Feel the Beat pulsando em você.</b></p>
+  <p class="he">HIGH ENERGY. HIGHER RESULTS.</p>
+</div></section>
+
+<footer><div class="in"><span>Feel the Beat Race x Racket Club · by Surama Jurdi</span><span>28 de fevereiro de 2027 · Racket Club Morumbi · São Paulo</span></div></footer>
+
+<script>
+(function(){
+const w=['Pickleball','Beach Tennis','Vôlei','Padel','Cardio Tênis','Elástico','Funcional','Yoga e meditação','Mindfulness','Talk com Surama Jurdi','Café da manhã Frutaria Beach','Networking qualificado'];
+const m=document.getElementById('mqt');const s=w.map(x=>'<span>'+x+'</span>').join('');m.innerHTML=s+s;
+const v=document.getElementById('bgv');if(v){v.src='../m/banner2.mp4';v.play&&v.play().catch(()=>{})}
+const vs=[...document.querySelectorAll('video[data-src]')];const go=x=>{x.src=x.dataset.src;delete x.dataset.src;x.play&&x.play().catch(()=>{})};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);io.unobserve(e.target)}}),{rootMargin:'300px 0px'});vs.forEach(x=>io.observe(x))}else vs.forEach(go);
+})();
+(function(){
+const SALT='FTB-RC-2027-sj',VALID=4,ANCHOR=680,PRICE={i:620,s:580,g:580},ACOMP=340,WA='5511942509557';
+const h53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const rdK=t=>{if(!t||t.indexOf('.')<0)return null;const [b,s]=t.split('.');if(h53(SALT+b).slice(0,6)!==s)return null;try{const a=decodeURIComponent(escape(atob(b.replace(/-/g,'+').replace(/_/g,'/')))).split('~');const d=a[4]?new Date(parseInt(a[4],36)*864e5).toISOString().slice(0,10):'';return{n:a[0],p:Math.max(0,+a[1]||0),c:a[2]||'i',a:Math.max(0,+a[3]||0),d}}catch(_){return null}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+const expOf=d=>{const e=new Date(d+'T23:59:59-03:00');e.setDate(e.getDate()+VALID);return e};
+const Q=new URLSearchParams(location.search),K=Q.get('k'),o=rdK(K);
+let st='invalid';if(o&&/^\d{4}-\d{2}-\d{2}$/.test(o.d)&&(o.p+o.a)>0)st=Date.now()>expOf(o.d).getTime()?'expired':'ok';
+const nome=o&&o.n?String(o.n).trim():'';
+if(st!=='ok'){
+  const cover=document.querySelector('.cover');
+  [...document.body.children].forEach(el=>{if(el!==cover&&!/^(SCRIPT|STYLE)$/.test(el.tagName))el.remove()});
+  cover.querySelector('.tag').textContent=st==='expired'?'Proposta encerrada':'Proposta personalizada';
+  cover.querySelector('.para').innerHTML=st==='expired'?'Esta proposta <b>expirou</b>':'Esta proposta <b>é pessoal</b>';
+  const t=st==='expired'?{p:'O prazo desta proposta'+(nome?' para <b>'+esc(nome)+'</b>':'')+' terminou. Fale com a nossa equipe para receber uma proposta atualizada.',m:'Minha proposta do Feel the Beat Race x Racket Club expirou e quero receber uma nova.'+(nome?' ('+nome+')':'')}:{p:'Este link não está completo. Fale com a nossa equipe para receber a sua proposta do Feel the Beat Race x Racket Club.',m:'Quero receber a minha proposta do Feel the Beat Race x Racket Club.'};
+  const s=document.createElement('section');s.className='pmsg';s.innerHTML='<div class="in"><p>'+t.p+'</p><a class="btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t.m)+'" target="_blank" rel="noopener">Falar com a equipe</a><a class="lk" href="/racketclubsp/">Conheça o Feel the Beat Race x Racket Club</a></div>';
+  cover.after(s);return;
+}
+document.getElementById('cname').textContent=nome;document.getElementById('cname').hidden=!nome;
+document.title='Proposta · Feel the Beat Race x Racket Club'+(nome?' · '+nome:'');
+const c=PRICE[o.c]?o.c:'i',per=PRICE[c];
+const LAB={i:'Ingresso Participante · 1º lote',s:'Condição Ex-alunos · SJ Club',g:'Condição especial para grupo'};
+let rows='';
+if(o.p)rows+=`<div class="prow"><span><small>Sua condição</small>${LAB[c]}${o.p>1?' · '+o.p+' participantes':''}</span><b><s>${R(ANCHOR)}</s>${R(per)}${o.p>1?' cada':''}</b></div>`;
+if(o.a)rows+=`<div class="prow"><span><small>Acompanhante</small>Café da manhã e talk${o.a>1?' · '+o.a+' acompanhantes':''}</span><b>${R(ACOMP)}${o.a>1?' cada':''}</b></div>`;
+rows+=`<div class="prow total"><span>Investimento total</span><b>${R(o.p*per+o.a*ACOMP)}</b></div>`;
+document.getElementById('pvrows').innerHTML=rows;
+const exp=expOf(o.d),sd=exp.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric',timeZone:'America/Sao_Paulo'});
+document.getElementById('pvdate').textContent=sd;document.getElementById('cvalid').textContent='Proposta válida até '+sd;
+const cds=[...document.querySelectorAll('[data-cd]')],p2=n=>String(n).padStart(2,'0');
+const tick=()=>{let ms=Math.max(0,exp-Date.now());const D=Math.floor(ms/864e5);ms-=D*864e5;const H=Math.floor(ms/36e5);ms-=H*36e5;const M=Math.floor(ms/6e4);const S=Math.floor((ms-M*6e4)/1e3);const h=`<div class="dg"><b>${p2(D)}</b><small>DIAS</small></div><div class="dg"><b>${p2(H)}</b><small>HORAS</small></div><div class="dg"><b>${p2(M)}</b><small>MIN</small></div><div class="dg"><b>${p2(S)}</b><small>SEG</small></div>`;cds.forEach(e=>e.innerHTML=h)};tick();setInterval(tick,1000);
+document.getElementById('ctaF').href='https://inscricao.feelthebeatglobal.com.br/racket/?k='+encodeURIComponent(K);
+})();
+</script>
+</body></html>
